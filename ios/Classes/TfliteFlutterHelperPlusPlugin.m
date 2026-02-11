@@ -10,6 +10,6 @@
 
 @implementation TfliteFlutterHelperPlusPlugin
 + (void)registerWithRegistrar:(NSObject<FlutterPluginRegistrar>*)registrar {
-  [SwiftTfliteFlutterHelperPlugin registerWithRegistrar:registrar];
+  [TfliteFlutterHelperPlusPlugin registerWithRegistrar:registrar];
 }
 @end
