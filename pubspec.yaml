@@ -22,7 +22,7 @@ dependencies:
       url: https://github.com/AbdullahAbdeldayem/tflite_flutter_plus.git
       ref: new2
   tuple: ^2.0.1
-  camera: ^0.10.4
+  camera: ^0.12.0+1
   image: ^3.3.0
 
 dev_dependencies:
