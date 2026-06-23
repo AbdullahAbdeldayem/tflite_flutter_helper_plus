@@ -24,19 +24,12 @@ class ImageContainer extends BaseImageContainer {
 
   @override
   ColorSpaceType get colorSpaceType {
-    int len = _image.data.length;
-    bool isGrayscale = true;
-    for (int i = (len / 4).floor(); i < _image.data.length; i++) {
-      if (_image.data[i] != 0) {
-        isGrayscale = false;
-        break;
+    for (final pixel in _image) {
+      if (pixel.r != pixel.g || pixel.g != pixel.b) {
+        return ColorSpaceType.rgb;
       }
     }
-    if (isGrayscale) {
-      return ColorSpaceType.grayscale;
-    } else {
-      return ColorSpaceType.rgb;
-    }
+    return ColorSpaceType.grayscale;
   }
 
   @override

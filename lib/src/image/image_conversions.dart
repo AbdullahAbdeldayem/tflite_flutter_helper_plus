@@ -15,7 +15,7 @@ class ImageConversions {
     int h = rgb.getHeight(shape);
     int w = rgb.getWidth(shape);
     // Image image = Image(width:w, height:h);
-    Image image = Image(w, h);
+    Image image = Image(width: w, height: h);
 
     List<int> rgbValues = buffer.getIntList();
     assert(rgbValues.length == w * h * 3);
@@ -48,8 +48,12 @@ class ImageConversions {
 
     // final image = Image.fromBytes(width: grayscale.getWidth(shape), height: grayscale.getHeight(shape),
     //     bytes: uint8Buffer.getBuffer(), format: Format.luminance);
-final image = Image.fromBytes(grayscale.getWidth(shape), grayscale.getHeight(shape),
-        uint8Buffer.getBuffer().asUint8List(), format: Format.luminance);
+    final image = Image.fromBytes(
+      width: grayscale.getWidth(shape),
+      height: grayscale.getHeight(shape),
+      bytes: uint8Buffer.getBuffer(),
+      numChannels: 1,
+    );
 
     return image;
   }
@@ -57,7 +61,7 @@ final image = Image.fromBytes(grayscale.getWidth(shape), grayscale.getHeight(sha
   static void convertImageToTensorBuffer(Image image, TensorBuffer buffer) {
     int w = image.width;
     int h = image.height;
-    List<int> intValues = image.data;
+    List<int> intValues = image.getBytes();
     int flatSize = w * h * 3;
     List<int> shape = [h, w, 3];
     switch (buffer.getDataType()) {
